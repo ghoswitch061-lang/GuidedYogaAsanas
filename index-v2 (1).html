@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B252D" />
+  <script>document.documentElement.dataset.fx="light";try{var f=localStorage.getItem("guidedYogaFx.v1");if(f)document.documentElement.dataset.fx=f;var t=localStorage.getItem("guidedYogaTheme.v1");document.documentElement.dataset.theme=t||"lagoon"}catch(e){}</script>
+  <title>Guided Yogasana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* colour */
+      --deep: #06141A;
+      --night: #0B252D;
+      --lagoon: #14404B;
+      --sheet: #0F2F38;
+      --mist: #E9F2EF;
+      --muted: #8FAAA8;
+      --line: rgba(var(--mist-rgb), 0.14);
+      --listen: #AEBBFF;
+      --hold: #8FE3CB;
+      --rest: #F4A9BC;
+      /* motion personality (each mood overrides these) */
+      --a-emblem: 9s;  --a-d1: 22s; --a-d2: 26s; --a-dx: 8vw; --a-dy: 6vw; --a-ds: 1.15;
+      --a-spin1: 120s; --a-spin2: 90s; --a-glow: 4.5s; --a-pulse: 6s; --a-bh: 8s; --a-br: 12s;
+      --a-wave: 1.3s; --a-wave-w: 6px; --b-lo: .78; --b-hi: 1.08; --fx-dur: 24;
+      --mist-rgb: 233, 242, 239;
+      --listen-rgb: 174, 187, 255;
+      --hold-rgb: 143, 227, 203;
+      --rest-rgb: 244, 169, 188;
+      /* type */
+      --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --fs-meta: .9375rem;   /* 15px: counters, notes, badges */
+      --fs-body: 1.0625rem;  /* 17px: labels, buttons, links */
+      --fs-lead: 1.1875rem;  /* 19px: intro line */
+      --fs-h3: 1.375rem;     /* group headings */
+      --fs-h2: 2rem;         /* sheet titles */
+      /* space + shape */
+      --pad: 1.5rem;
+      --r-pill: 999px;
+      --r-sheet: 28px;
+      --r-item: 14px;
+    }
+
+    /* ---------- colour moods ---------- */
+    :root[data-theme="dusk"] {
+      --deep: #100B1D; --night: #1B1432; --lagoon: #2E2253; --sheet: #221A3C;
+      --mist: #F1ECF8; --muted: #A89BC6;
+      --listen: #9FB4FF; --hold: #C9A8FF; --rest: #FFB48F;
+      --mist-rgb: 241, 236, 248; --listen-rgb: 159, 180, 255; --hold-rgb: 201, 168, 255; --rest-rgb: 255, 180, 143;
+    }
+    :root[data-theme="ember"] {
+      --deep: #190C07; --night: #2B150C; --lagoon: #4D2615; --sheet: #34190F;
+      --mist: #FCF0E6; --muted: #C9A48D;
+      --listen: #FFD48A; --hold: #FFA878; --rest: #F7A0B5;
+      --mist-rgb: 252, 240, 230; --listen-rgb: 255, 212, 138; --hold-rgb: 255, 168, 120; --rest-rgb: 247, 160, 181;
+    }
+    :root[data-theme="forest"] {
+      --deep: #06130C; --night: #0D2216; --lagoon: #1A3E29; --sheet: #112A1B;
+      --mist: #EBF4E8; --muted: #96B09B;
+      --listen: #CBE38E; --hold: #80DBA2; --rest: #EDBB8C;
+      --mist-rgb: 235, 244, 232; --listen-rgb: 203, 227, 142; --hold-rgb: 128, 219, 162; --rest-rgb: 237, 187, 140;
+    }
+
+    :root[data-theme="sakura"] {
+      --deep: #1B0E16; --night: #301624; --lagoon: #572943; --sheet: #3A1B2D;
+      --mist: #FBEEF3; --muted: #D0A5B8;
+      --listen: #C9B6FF; --hold: #FFB7D1; --rest: #FFE0A8;
+      --mist-rgb: 251, 238, 243; --listen-rgb: 201, 182, 255; --hold-rgb: 255, 183, 209; --rest-rgb: 255, 224, 168;
+    }
+    :root[data-theme="aurora"] {
+      --deep: #050B1A; --night: #0A1630; --lagoon: #12305A; --sheet: #0C1E3C;
+      --mist: #E6F2FF; --muted: #8FA8C8;
+      --listen: #8AB6FF; --hold: #6FF2C4; --rest: #C79BFF;
+      --mist-rgb: 230, 242, 255; --listen-rgb: 138, 182, 255; --hold-rgb: 111, 242, 196; --rest-rgb: 199, 155, 255;
+    }
+    /* motion: slow and dreamy / lively and flickering / soft and organic / drifting and floaty / sweeping and shimmering */
+    :root[data-theme="dusk"]   { --a-emblem: 11s; --a-d1: 34s; --a-d2: 40s; --a-dx: 5vw; --a-dy: 4vw; --a-ds: 1.1; --a-spin1: 200s; --a-spin2: 150s; --a-glow: 6s; --a-pulse: 8s; --a-bh: 10s; --a-br: 15s; --a-wave: 1.7s; --a-wave-w: 5px; --b-lo: .82; --b-hi: 1.05; --fx-dur: 5; }
+    :root[data-theme="ember"]  { --a-emblem: 6s; --a-d1: 14s; --a-d2: 17s; --a-dx: 10vw; --a-dy: 8vw; --a-ds: 1.25; --a-spin1: 70s; --a-spin2: 50s; --a-glow: 2.6s; --a-pulse: 4s; --a-bh: 5.5s; --a-br: 8s; --a-wave: .95s; --a-wave-w: 5px; --b-lo: .7; --b-hi: 1.14; --fx-dur: 9; }
+    :root[data-theme="forest"] { --a-emblem: 10s; --a-d1: 28s; --a-d2: 32s; --a-dx: 7vw; --a-dy: 5vw; --a-ds: 1.12; --a-spin1: 160s; --a-spin2: 110s; --a-glow: 5.5s; --a-pulse: 7s; --a-bh: 9s; --a-br: 13s; --a-wave: 1.5s; --a-wave-w: 8px; --b-lo: .82; --b-hi: 1.06; --fx-dur: 14; }
+    :root[data-theme="sakura"] { --a-emblem: 8s; --a-d1: 18s; --a-d2: 22s; --a-dx: 9vw; --a-dy: 7vw; --a-ds: 1.18; --a-spin1: 100s; --a-spin2: 80s; --a-glow: 4s; --a-pulse: 5s; --a-bh: 7s; --a-br: 11s; --a-wave: 1.2s; --a-wave-w: 6px; --b-lo: .76; --b-hi: 1.1; --fx-dur: 16; }
+    :root[data-theme="aurora"] { --a-emblem: 9s; --a-d1: 26s; --a-d2: 30s; --a-dx: 14vw; --a-dy: 3vw; --a-ds: 1.2; --a-spin1: 140s; --a-spin2: 100s; --a-glow: 5s; --a-pulse: 6s; --a-bh: 8s; --a-br: 12s; --a-wave: 1.4s; --a-wave-w: 6px; --b-lo: .78; --b-hi: 1.1; --fx-dur: 12; }
+
+    /* ---------- mood particles (built by script) ---------- */
+    .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .fx i {
+      position: absolute; display: block; left: calc(var(--x) * 1%); opacity: 0;
+      animation-duration: calc(var(--fx-dur) * var(--p) * 1s);
+      animation-delay: calc(var(--fx-dur) * var(--p) * var(--d) * -1s);
+      animation-iteration-count: infinite; animation-timing-function: linear;
+    }
+    .screen:not(.active), .screen:not(.active) *, .screen:not(.active)::before, .screen:not(.active)::after { animation-play-state: paused !important; }
+    #session[data-paused="true"] .fx i { animation-play-state: paused; }
+
+    /* Lagoon: bubbles rise */
+    :root[data-theme="lagoon"] .fx i {
+      bottom: -5%; width: calc(var(--s) * 9px); height: calc(var(--s) * 9px); border-radius: 50%;
+      border: 1px solid rgba(var(--hold-rgb), .4);
+      background: radial-gradient(circle at 30% 30%, rgba(var(--mist-rgb), .18), transparent 60%);
+      animation-name: rise;
+    }
+    @keyframes rise {
+      0% { transform: translate(0, 0) scale(.6); opacity: 0; } 12% { opacity: .8; }
+      50% { transform: translate(calc(var(--k) * 3vw), -55vh) scale(1); }
+      100% { transform: translate(calc(var(--k) * -4vw), -112vh) scale(1.15); opacity: 0; }
+    }
+    /* Dusk: stars twinkle */
+    :root[data-theme="dusk"] .fx i {
+      top: calc(var(--y) * 1%); width: calc(var(--s) * 8px); height: calc(var(--s) * 8px); border-radius: 50%;
+      background: radial-gradient(circle, var(--mist) 0 22%, rgba(var(--hold-rgb), .5) 42%, rgba(var(--hold-rgb), 0) 70%);
+      animation-name: twinkle; animation-timing-function: ease-in-out;
+    }
+    :root[data-theme="dusk"] .fx i:nth-child(6n) { width: calc(var(--s) * 12px); height: calc(var(--s) * 12px); }
+    @keyframes twinkle { 0%, 100% { opacity: .08; transform: scale(.6); } 50% { opacity: .95; transform: scale(1.3); } }
+    /* Ember: sparks climb and fade, the glows flicker */
+    :root[data-theme="ember"] .fx i {
+      bottom: -4%; width: calc(var(--s) * 11px); height: calc(var(--s) * 11px); border-radius: 50%;
+      background: radial-gradient(circle, var(--listen) 0 22%, rgba(var(--hold-rgb), .65) 45%, rgba(var(--hold-rgb), 0) 72%);
+      animation-name: spark;
+    }
+    @keyframes spark {
+      0% { transform: translate(0, 0) scale(1); opacity: 0; } 10% { opacity: 1; }
+      40% { transform: translate(calc(var(--k) * 4vw), -38vh) scale(.85); }
+      70% { transform: translate(calc(var(--k) * -3vw), -70vh) scale(.55); opacity: .7; }
+      100% { transform: translate(calc(var(--k) * 6vw), -98vh) scale(.15); opacity: 0; }
+    }
+    :root[data-theme="ember"] .dial-glow, :root[data-theme="ember"] .emblem::before { animation-name: flicker; animation-timing-function: linear; }
+    @keyframes flicker {
+      0%, 100% { transform: scale(.8); opacity: .85; } 20% { transform: scale(1.02); opacity: 1; }
+      35% { transform: scale(.9); opacity: .78; } 55% { transform: scale(1.1); opacity: 1; } 75% { transform: scale(.93); opacity: .9; }
+    }
+    /* Forest: fireflies wander and blink */
+    :root[data-theme="forest"] .fx i {
+      top: calc(var(--y) * 1%); width: calc(var(--s) * 13px); height: calc(var(--s) * 13px); border-radius: 50%;
+      background: radial-gradient(circle, var(--listen) 0 20%, rgba(var(--listen-rgb), .5) 42%, rgba(var(--listen-rgb), 0) 70%);
+      animation-name: wander, blink; animation-timing-function: ease-in-out, ease-in-out;
+      animation-duration: calc(var(--fx-dur) * var(--p) * 1s), calc(var(--fx-dur) * var(--p) * .3s);
+      animation-delay: calc(var(--fx-dur) * var(--p) * var(--d) * -1s), calc(var(--fx-dur) * var(--p) * var(--d) * -.3s);
+    }
+    @keyframes wander {
+      0%, 100% { transform: translate(0, 0); } 25% { transform: translate(calc(var(--k) * 7vw), -5vh); }
+      50% { transform: translate(calc(var(--k) * -5vw), -9vh); } 75% { transform: translate(calc(var(--k) * 4vw), -3vh); }
+    }
+    @keyframes blink { 0%, 100% { opacity: 0; } 40%, 60% { opacity: .95; } }
+    /* Sakura: petals fall and sway */
+    :root[data-theme="sakura"] .fx i {
+      top: -6%; width: calc(var(--s) * 11px); height: calc(var(--s) * 8px); border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, rgba(var(--hold-rgb), .85), rgba(var(--hold-rgb), .4));
+      animation-name: fall;
+    }
+    @keyframes fall {
+      0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .9; }
+      30% { transform: translate(calc(var(--k) * 9vw), 35vh) rotate(140deg); }
+      60% { transform: translate(calc(var(--k) * -7vw), 72vh) rotate(300deg); }
+      92% { opacity: .8; }
+      100% { transform: translate(calc(var(--k) * 10vw), 112vh) rotate(520deg); opacity: 0; }
+    }
+    /* Aurora: soft curtains of light sway across the sky */
+    :root[data-theme="aurora"] .fx i {
+      top: -12%; left: calc(var(--x) * .8% - 6vw); width: 34vw; height: 80%; border-radius: 50%;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 50%, transparent); mask-image: linear-gradient(to right, transparent, #000 50%, transparent);
+      background: linear-gradient(to bottom, rgba(var(--hold-rgb), 0), rgba(var(--hold-rgb), .28) 40%, rgba(var(--listen-rgb), .16) 70%, rgba(var(--listen-rgb), 0));
+      transform-origin: top center; animation-name: curtain; animation-timing-function: ease-in-out; animation-direction: alternate;
+    }
+    :root[data-theme="aurora"] .fx i:nth-child(even) {
+      background: linear-gradient(to bottom, rgba(var(--rest-rgb), 0), rgba(var(--rest-rgb), .24) 40%, rgba(var(--hold-rgb), .12) 70%, rgba(var(--hold-rgb), 0));
+    }
+    @keyframes curtain {
+      0% { transform: skewX(-10deg) scaleY(.75) translateX(-4vw); opacity: .25; } 50% { opacity: .85; }
+      100% { transform: skewX(12deg) scaleY(1.1) translateX(5vw); opacity: .45; }
+    }
+
+    /* ---------- effects level: full / light (default) / off ---------- */
+    html[data-fx="light"] #session .fx, html[data-fx="off"] .fx { display: none; }
+    html[data-fx="light"] #session .orbs, html[data-fx="off"] .orbs { animation: none !important; transform: none; will-change: auto; }
+    html[data-fx="off"] #home::before, html[data-fx="off"] #home::after, html[data-fx="off"] .dial-glow,
+    html[data-fx="off"] .emblem::before, html[data-fx="off"] .emblem svg, html[data-fx="off"] #home .start::after { animation: none !important; will-change: auto; }
+    .themes.fxopts { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .fxopts .theme-btn { flex-direction: column; align-items: flex-start; gap: .15rem; padding: .65rem .8rem; }
+    .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-top: .6rem; }
+    .theme-btn {
+      display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .5rem .85rem;
+      border: 1px solid var(--line); border-radius: var(--r-item); text-align: left;
+      transition: background .25s, border-color .25s;
+    }
+    .theme-btn:hover { background: rgba(var(--mist-rgb), .06); }
+    .theme-btn[aria-checked="true"] { border-color: var(--hold); background: rgba(var(--hold-rgb), .12); }
+    .theme-btn .sw { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); }
+    .theme-btn b { display: block; font-weight: 600; font-size: var(--fs-body); line-height: 1.2; }
+    .theme-btn small { display: block; color: var(--muted); font-size: var(--fs-meta); line-height: 1.2; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--sans);
+      font-size: 16px; line-height: 1.5; font-weight: 450;
+      color: var(--mist);
+      background: var(--deep);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+    :focus-visible { outline: 2px solid var(--hold); outline-offset: 3px; border-radius: 8px; }
+
+    /* ---------- screens ---------- */
+    .screen {
+      position: fixed; inset: 0;
+      height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
+               max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+      background: radial-gradient(120% 80% at 50% 0%, var(--lagoon) 0%, var(--night) 45%, var(--deep) 100%);
+      opacity: 0; visibility: hidden; transform: scale(1.03);
+      transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s linear .7s;
+    }
+    .screen.active {
+      opacity: 1; visibility: visible; transform: none;
+      transition-delay: 0s;
+    }
+
+    /* ---------- shared controls ---------- */
+    .round {
+      flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+      border: 1px solid var(--line); display: grid; place-items: center;
+      font-size: 1.5rem; line-height: 1;
+      transition: background .25s, transform .15s, border-color .25s;
+    }
+    .round:hover { background: rgba(var(--mist-rgb), .08); border-color: rgba(var(--mist-rgb), .3); }
+    .round:active { transform: scale(.9); }
+
+    .start {
+      width: 100%; min-height: 3.75rem; padding: 0 1.5rem; border-radius: var(--r-pill);
+      background: var(--hold); color: var(--deep);
+      font-weight: 600; font-size: 1.125rem; letter-spacing: .005em;
+      box-shadow: 0 14px 44px -12px rgba(var(--hold-rgb), .6);
+      transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+    }
+    .start:hover { transform: translateY(-2px); box-shadow: 0 18px 50px -10px rgba(var(--hold-rgb), .75); }
+    .start:active { transform: scale(.97); }
+
+    .pill {
+      min-height: 3rem; padding: 0 1.5rem; border-radius: var(--r-pill);
+      font-weight: 600; font-size: var(--fs-body);
+      background: var(--hold); color: var(--deep); transition: transform .15s;
+    }
+    .pill:active { transform: scale(.96); }
+    .pill.ghost { background: transparent; color: var(--mist); border: 1px solid var(--line); }
+
+    .link {
+      min-height: 2.75rem; color: var(--muted); font-size: var(--fs-body); font-weight: 500;
+      border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+    }
+    .link:hover { color: var(--mist); border-color: var(--line); }
+
+    /* ---------- home ---------- */
+    .home-inner {
+      width: 100%; max-width: 520px; margin: 0 auto;
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+      text-align: center;
+    }
+    .home-top { display: flex; justify-content: flex-end; gap: .5rem; }
+    .chipbtn {
+      display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem 0 .85rem;
+      border: 1px solid var(--line); border-radius: var(--r-pill);
+      color: var(--muted); font-size: var(--fs-meta); font-weight: 500;
+      transition: background .25s, color .25s, border-color .25s, transform .15s;
+    }
+    .chipbtn svg { width: 18px; height: 18px; }
+    .chipbtn:hover { background: rgba(var(--mist-rgb), .07); color: var(--mist); border-color: rgba(var(--mist-rgb), .3); }
+    .chipbtn:active { transform: scale(.95); }
+
+    h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.9rem, 13vw, 4.4rem); line-height: 1.04; letter-spacing: -.025em;
+      margin-bottom: 1rem; text-wrap: balance;
+    }
+    .lede { color: var(--muted); font-size: var(--fs-lead); line-height: 1.55; max-width: 28ch; margin-inline: auto; }
+
+    .meta { color: var(--muted); font-size: var(--fs-meta); font-weight: 500; margin-top: .6rem; }
+    .dial-label { font-size: var(--fs-body); font-weight: 500; color: var(--muted); margin-bottom: 1.1rem; }
+    .dial-row { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.25rem); }
+    .dial-row .round { width: 3rem; height: 3rem; }
+    .dial-ring { position: relative; width: min(52vw, 30dvh, 240px); aspect-ratio: 1; flex: none; display: grid; place-items: center; }
+    .dial-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+    .dial-ring circle { fill: none; stroke-width: 6; }
+    .dial-ring .track { stroke: rgba(var(--mist-rgb), .12); }
+    .dial-ring .prog {
+      stroke: url(#holdGrad); stroke-linecap: round; stroke-dasharray: 879.6; stroke-dashoffset: 879.6;
+      transition: stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1);
+    }
+    .dial-glow {
+      position: absolute; inset: -24%; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(var(--hold-rgb), .34), rgba(var(--hold-rgb), 0) 66%);
+      animation: breathe var(--a-emblem) ease-in-out infinite;
+    }
+    .dial-core { position: relative; display: grid; justify-items: center; }
+    .dial-core output {
+      font-family: var(--serif); font-weight: 300; font-size: clamp(3.4rem, 17vw, 5rem); line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em;
+    }
+    .dial-core span { color: var(--muted); font-size: var(--fs-meta); font-weight: 500; margin-top: .25rem; }
+    .dial-note { color: var(--muted); font-size: var(--fs-meta); font-weight: 500; margin-top: 1.1rem; }
+    @keyframes breathe { 0%, 100% { transform: scale(var(--b-lo)); } 50% { transform: scale(var(--b-hi)); } }
+
+    .actions { padding-bottom: .25rem; }
+
+    /* soft colour drifting behind the page */
+    #home::before, #home::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; will-change: transform;
+      width: 95vw; max-width: 680px; aspect-ratio: 1;
+    }
+    #home::before { top: -18vw; left: -26vw; background: radial-gradient(circle, rgba(var(--listen-rgb), .24), rgba(var(--listen-rgb), 0) 68%); animation: drift var(--a-d1) ease-in-out infinite alternate; }
+    #home::after  { bottom: -22vw; right: -28vw; background: radial-gradient(circle, rgba(var(--hold-rgb), .16), rgba(var(--hold-rgb), 0) 68%); animation: drift var(--a-d2) ease-in-out infinite alternate-reverse; }
+    @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(var(--a-dx), var(--a-dy)) scale(var(--a-ds)); } }
+    .home-inner { position: relative; z-index: 1; }
+
+    /* a slowly turning lotus above the title */
+    .emblem { position: relative; width: clamp(88px, 17dvh, 150px); aspect-ratio: 1; margin: 0 auto 1.25rem; }
+    .emblem::before {
+      content: ""; position: absolute; inset: 18%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--hold-rgb), .38), rgba(var(--hold-rgb), 0) 70%);
+      animation: breathe var(--a-emblem) ease-in-out infinite;
+    }
+    .emblem svg { will-change: transform; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+    .emblem svg * { vector-effect: non-scaling-stroke; fill: none; stroke-width: 1; }
+    .emblem .m1 { stroke: rgba(var(--listen-rgb), .62); animation: spin var(--a-spin1) linear infinite; }
+    .emblem .m2 { stroke: rgba(var(--rest-rgb), .7); animation: spin var(--a-spin2) linear infinite reverse; }
+    .emblem circle { stroke-dasharray: 1 6; stroke-linecap: round; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #home .start { position: relative; }
+    #home .start::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      box-shadow: 0 16px 52px -8px rgba(var(--hold-rgb), .8); opacity: 0;
+      animation: glow var(--a-glow) ease-in-out infinite;
+    }
+    @keyframes glow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+    /* phones: no intro line, slightly smaller type on the front page */
+    @media (max-height: 700px) { .emblem { display: none; } }
+    @media (max-width: 600px), (max-height: 700px) {
+      .lede { display: none; }
+      .t-guided { display: none; }
+      h1 { font-size: clamp(3rem, 15.5vw, 4.4rem); margin-bottom: 0; letter-spacing: -.03em; }
+      .chipbtn { font-size: .875rem; min-height: 2.5rem; }
+      .dial-label { font-size: 1rem; margin-bottom: .9rem; }
+      .dial-core output { font-size: clamp(3rem, 14.5vw, 4.3rem); }
+      .dial-core span, .dial-note { font-size: .875rem; }
+      #home .start { font-size: 1.0625rem; min-height: 3.5rem; }
+    }
+
+    /* ---------- session ---------- */
+    #session { --accent: var(--listen); }
+    #session[data-mode="hold"] { --accent: var(--hold); }
+    #session[data-mode="rest"] { --accent: var(--rest); }
+    #session[data-mode="done"] { --accent: var(--hold); }
+
+    .s-inner { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .topbar { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; margin-inline: -.35rem; }
+    .icon-btn {
+      width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center;
+      transition: background .25s, transform .15s;
+    }
+    .icon-btn:hover { background: rgba(var(--mist-rgb), .09); }
+    .icon-btn:active { transform: scale(.9); }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .counter { text-align: center; font-size: var(--fs-meta); font-weight: 500; color: var(--muted); }
+
+    .segs { display: flex; gap: 4px; margin: .65rem 0 0; }
+    .segs i { flex: 1; height: 4px; border-radius: 4px; background: rgba(var(--mist-rgb), .13); overflow: hidden; position: relative; }
+    .segs i::after {
+      content: ""; position: absolute; inset: 0; background: var(--accent);
+      transform: scaleX(var(--f, 0)); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1), background .6s;
+    }
+
+    .titles { text-align: center; margin-top: 3vh; min-height: 6.25rem; }
+    .asana-name {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.9rem, 8.4vw, 2.9rem); line-height: 1.08; letter-spacing: -.02em; overflow-wrap: anywhere;
+    }
+    .step-label { margin-top: .6rem; color: var(--accent); font-weight: 500; font-size: var(--fs-lead); transition: color .6s; }
+    .swap { animation: swap .5s ease both; }
+    @keyframes swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .stage { flex: 1; min-height: 0; display: grid; place-items: center; position: relative; }
+    .ringwrap { position: relative; width: min(76vw, 44dvh, 340px); aspect-ratio: 1; display: grid; place-items: center; }
+    .orbs { will-change: transform; position: absolute; inset: -22%; pointer-events: none; animation: pulse var(--a-pulse) ease-in-out infinite; }
+    #session[data-mode="hold"] .orbs { animation: breathe var(--a-bh) ease-in-out infinite; }
+    #session[data-mode="rest"] .orbs { animation: breathe var(--a-br) ease-in-out infinite; }
+    #session[data-paused="true"] .orbs, #session[data-paused="true"] .wave i { animation-play-state: paused; }
+    .orbs i { position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity .8s ease; }
+    .orbs .o-listen { background: radial-gradient(circle, rgba(var(--listen-rgb), .38), rgba(var(--listen-rgb), 0) 66%); }
+    .orbs .o-hold   { background: radial-gradient(circle, rgba(var(--hold-rgb), .42), rgba(var(--hold-rgb), 0) 66%); }
+    .orbs .o-rest   { background: radial-gradient(circle, rgba(var(--rest-rgb), .38), rgba(var(--rest-rgb), 0) 66%); }
+    #session[data-mode="listen"] .o-listen,
+    #session[data-mode="hold"] .o-hold,
+    #session[data-mode="done"] .o-hold,
+    #session[data-mode="rest"] .o-rest { opacity: 1; }
+    @keyframes breathe { 0%, 100% { transform: scale(var(--b-lo)); } 50% { transform: scale(var(--b-hi)); } }
+    @keyframes pulse { 0%, 100% { transform: scale(calc(var(--b-lo) + .14)); } 50% { transform: scale(1); } }
+
+    .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+    .ring circle { fill: none; stroke-width: 6; }
+    .ring .track { stroke: rgba(var(--mist-rgb), .12); }
+    .ring .prog {
+      stroke: var(--accent); stroke-linecap: round;
+      stroke-dasharray: 879.6; stroke-dashoffset: 879.6;
+      transition: stroke-dashoffset .25s linear, stroke .6s ease;
+    }
+
+    .core { position: absolute; inset: 0; text-align: center; display: grid; place-items: center; }
+    .count {
+      font-family: var(--serif); font-weight: 300; font-size: clamp(4.4rem, 21vw, 6.8rem); line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em;
+      opacity: 0; transform: scale(.9); transition: opacity .5s, transform .5s;
+      position: absolute; inset: 0; display: grid; place-items: center;
+      padding-bottom: 1.6rem;   /* optical centre: leaves room for the label underneath */
+    }
+    .count.long { font-size: clamp(3.2rem, 15vw, 4.9rem); }
+    .chip {
+      position: absolute; top: calc(50% + clamp(2.4rem, 10vw, 3.6rem)); left: 50%; transform: translateX(-50%);
+      font-size: var(--fs-body); font-weight: 500; color: var(--accent); opacity: 0; transition: opacity .5s, color .6s;
+      white-space: nowrap;
+    }
+    #session[data-mode="hold"] .count, #session[data-mode="rest"] .count { opacity: 1; transform: none; }
+    #session[data-mode="hold"] .chip, #session[data-mode="rest"] .chip { opacity: 1; }
+
+    .wave { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 7px; transition: opacity .5s; }
+    .wave i { width: var(--a-wave-w); height: 64px; border-radius: 6px; background: var(--accent); transform-origin: center; animation: wave var(--a-wave) ease-in-out infinite; transition: background .6s; }
+    .wave i:nth-child(2) { animation-delay: -.2s; } .wave i:nth-child(3) { animation-delay: -.45s; }
+    .wave i:nth-child(4) { animation-delay: -.7s; } .wave i:nth-child(5) { animation-delay: -.95s; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.18); } 50% { transform: scaleY(1); } }
+    #session[data-mode="hold"] .wave, #session[data-mode="rest"] .wave, #session[data-mode="done"] .wave { opacity: 0; }
+
+    .done-text {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; font-size: clamp(2.4rem, 11vw, 3.4rem);
+      opacity: 0; transform: scale(.9); transition: opacity .8s, transform .8s;
+    }
+    #session[data-mode="done"] .done-text { opacity: 1; transform: none; }
+
+    .next { text-align: center; color: var(--muted); font-size: var(--fs-meta); font-weight: 500; min-height: 1.5rem; margin-bottom: 1.25rem; }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 1.75rem; padding-bottom: .5rem; }
+    .ctl {
+      width: 3.75rem; height: 3.75rem; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid var(--line); transition: background .25s, transform .15s;
+    }
+    .ctl:hover { background: rgba(var(--mist-rgb), .08); }
+    .ctl:active { transform: scale(.9); }
+    .ctl svg { width: 22px; height: 22px; }
+    .ctl.main {
+      width: 5.25rem; height: 5.25rem; background: var(--accent); color: var(--deep); border: 0;
+      box-shadow: 0 12px 36px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+      transition: background .6s, transform .15s, box-shadow .6s;
+    }
+    .ctl.main svg { width: 30px; height: 30px; }
+    .ctl.main .i-play { display: none; }
+    #session[data-paused="true"] .ctl.main .i-play { display: block; }
+    #session[data-paused="true"] .ctl.main .i-pause { display: none; }
+    #session[data-mode="done"] .controls, #session[data-mode="done"] .next { display: none; }
+    .back-home { display: none; align-self: center; width: 100%; max-width: 360px; margin-bottom: .5rem; }
+    #session[data-mode="done"] .back-home { display: block; }
+
+    /* ---------- sheets ---------- */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(3, 10, 13, .62);
+      opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s; z-index: 20;
+    }
+    .backdrop.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 21;
+      max-width: 560px; margin: 0 auto; max-height: 82dvh; overflow-y: auto;
+      background: var(--sheet); border: 1px solid var(--line); border-bottom: 0;
+      border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+      padding: 1rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom));
+      transform: translateY(105%); visibility: hidden;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1), visibility 0s linear .5s;
+    }
+    .sheet.open { transform: none; visibility: visible; transition-delay: 0s; }
+    .grab { width: 44px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 1.1rem; }
+    .sheet h2 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.02em; margin-bottom: .4rem; }
+    .sheet .sub { color: var(--muted); font-size: var(--fs-body); line-height: 1.5; margin-bottom: 1.25rem; }
+
+    .group { margin-bottom: 1.5rem; }
+    .group-title { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -.015em; margin-bottom: .35rem; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+    .row label { font-size: var(--fs-body); font-weight: 500; line-height: 1.35; }
+    .stepper { display: flex; align-items: center; gap: .25rem; flex: none; }
+    .stepper .step-btn {
+      width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line);
+      font-size: 1.3rem; line-height: 1; display: grid; place-items: center;
+      transition: background .2s, transform .15s;
+    }
+    .stepper .step-btn:hover { background: rgba(var(--mist-rgb), .08); }
+    .stepper .step-btn:active { transform: scale(.88); }
+    .stepper output { min-width: 3.75rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; font-size: var(--fs-body); }
+    .sheet-actions { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: .75rem; }
+
+    .seq-group { margin-top: 1.25rem; }
+    .seq-group:first-child { margin-top: 0; }
+    .seq-group h3 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -.015em; margin-bottom: .25rem; }
+    .seq-item {
+      /* text lines up with the headings; the highlight bleeds slightly past them */
+      width: calc(100% + 1.5rem); margin-inline: -.75rem;
+      display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 1rem;
+      min-height: 3rem; padding: .5rem .75rem; border-radius: var(--r-item);
+      font-size: var(--fs-body); font-weight: 450; color: var(--muted);
+      transition: background .2s, color .2s;
+    }
+    .seq-item:hover { background: rgba(var(--mist-rgb), .06); color: var(--mist); }
+    .seq-item.done { opacity: .5; }
+    .seq-item.active { background: rgba(var(--hold-rgb), .14); color: var(--mist); font-weight: 600; }
+    .seq-item small { font-size: var(--fs-meta); color: var(--muted); font-weight: 500; white-space: nowrap; }
+
+    .confirm {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 22;
+      max-width: 560px; margin: 0 auto;
+      background: var(--sheet); border: 1px solid var(--line); border-bottom: 0;
+      border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+      padding: 1rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom));
+      transform: translateY(105%); visibility: hidden;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1), visibility 0s linear .5s;
+    }
+    .confirm.open { transform: none; visibility: visible; transition-delay: 0s; }
+    .confirm h2 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.02em; margin-bottom: .5rem; }
+    .confirm p { color: var(--muted); font-size: var(--fs-body); line-height: 1.5; margin-bottom: 1.5rem; }
+    .confirm .btns { display: flex; flex-direction: column; gap: .75rem; }
+    .confirm .pill { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; white-space: nowrap; }
+    .pill.danger { background: transparent; color: var(--rest); border: 1px solid rgba(var(--rest-rgb), .4); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(12rem + env(safe-area-inset-bottom)); z-index: 19;
+      transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+      background: color-mix(in srgb, var(--rest) 12%, var(--deep)); border: 1px solid rgba(var(--rest-rgb), .4); color: var(--mist);
+      padding: .8rem 1.1rem; border-radius: var(--r-item); font-size: var(--fs-meta); font-weight: 500; line-height: 1.45;
+      width: max-content; max-width: calc(100vw - 3rem); text-align: center;
+      transition: opacity .3s, transform .4s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-height: 640px) {
+      .titles { min-height: 4.6rem; }
+      .ctl.main { width: 4.5rem; height: 4.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx { display: none; }
+      *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="player" preload="auto" playsinline></audio>
+
+  <!-- ============ HOME ============ -->
+  <main id="home" class="screen active">
+    <div class="fx" aria-hidden="true"></div>
+    <div class="home-inner">
+      <div class="home-top">
+        <button class="chipbtn" id="chooseBtn" title="Choose where to start">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          Sequence
+        </button>
+        <button class="chipbtn" id="moreBtn" title="More settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+          Settings
+        </button>
+      </div>
+
+      <header class="home-head">
+        <div class="emblem" aria-hidden="true"><svg class="m1" viewBox="-100 -100 200 200" aria-hidden="true"><g><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(0)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(30)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(60)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(90)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(120)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(150)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(180)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(210)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(240)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(270)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(300)"/><ellipse cx="0" cy="-60" rx="15" ry="38" transform="rotate(330)"/></g><circle r="97"/></svg><svg class="m2" viewBox="-100 -100 200 200" aria-hidden="true"><g><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(22.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(67.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(112.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(157.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(202.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(247.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(292.5)"/><ellipse cx="0" cy="-44" rx="11" ry="28" transform="rotate(337.5)"/></g><circle r="74"/></svg></div>
+        <h1><span class="t-guided">Guided </span>Yogasana</h1>
+        <p class="meta" id="metaLine"></p>
+        <p class="lede">A full guided practice, spoken one step at a time. Roll out your mat and press start.</p>
+      </header>
+
+      <section class="dial" aria-labelledby="holdLabel">
+        <p class="dial-label" id="holdLabel">Hold each pose for</p>
+        <div class="dial-row">
+          <button class="round" id="holdMinus" aria-label="Decrease hold time">−</button>
+          <div class="dial-ring">
+            <div class="dial-glow" aria-hidden="true"></div>
+            <svg viewBox="0 0 320 320" aria-hidden="true">
+              <defs><linearGradient id="holdGrad" gradientUnits="userSpaceOnUse" x1="20" y1="300" x2="300" y2="20"><stop offset="0" style="stop-color:var(--hold)"/><stop offset="1" style="stop-color:var(--listen)"/></linearGradient></defs>
+              <circle class="track" cx="160" cy="160" r="140"></circle>
+              <circle class="prog" id="holdRing" cx="160" cy="160" r="140"></circle>
+            </svg>
+            <div class="dial-core">
+              <output id="holdNum" aria-labelledby="holdLabel">30</output>
+              <span>seconds</span>
+            </div>
+          </div>
+          <button class="round" id="holdPlus" aria-label="Increase hold time">+</button>
+        </div>
+        <p class="dial-note" id="prepNote">Prep poses use half: 15 sec</p>
+      </section>
+
+      <section class="actions">
+        <button class="start" id="startBtn">Start session</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ SESSION ============ -->
+  <section id="session" class="screen" data-mode="listen" data-paused="false" aria-live="off">
+    <div class="fx" aria-hidden="true"></div>
+    <div class="s-inner">
+      <div class="topbar">
+        <button class="icon-btn" id="closeBtn" aria-label="End session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="counter" id="counter">Pose 1 of 14</div>
+        <button class="icon-btn" id="listBtn" aria-label="Show full sequence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        </button>
+      </div>
+      <div class="segs" id="segs"></div>
+
+      <div class="titles">
+        <h2 class="asana-name" id="asanaName">Padahastasana</h2>
+        <p class="step-label" id="stepLabel">Start</p>
+      </div>
+
+      <div class="stage">
+        <div class="ringwrap">
+          <div class="orbs" aria-hidden="true"><i class="o-listen"></i><i class="o-hold"></i><i class="o-rest"></i></div>
+          <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="track" cx="160" cy="160" r="140"></circle>
+            <circle class="prog" id="ringProg" cx="160" cy="160" r="140"></circle>
+          </svg>
+          <div class="core">
+            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="count" id="count">30</div>
+            <div class="chip" id="chip">Hold</div>
+            <div class="done-text">Namaste</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="next" id="nextUp"></p>
+
+      <button class="start back-home" id="homeBtn">Back to start</button>
+      <div class="controls">
+        <button class="ctl" id="prevBtn" aria-label="Previous step">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+        </button>
+        <button class="ctl main" id="pauseBtn" aria-label="Pause or resume">
+          <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="ctl" id="skipBtn" aria-label="Next step">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHEETS ============ -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-label="More settings">
+    <div class="grab"></div>
+    <h2>More settings</h2>
+    <p class="sub">Fine-tune holds and rests. Changes are saved on this device.</p>
+    <section class="group">
+      <h3 class="group-title">Colour mood</h3>
+      <div class="themes" id="themes" role="radiogroup" aria-label="Colour mood"></div>
+    </section>
+    <section class="group">
+      <h3 class="group-title">Motion effects</h3>
+      <div class="themes fxopts" id="fxopts" role="radiogroup" aria-label="Motion effects"></div>
+    </section>
+    <div id="settingsRows"></div>
+    <div class="sheet-actions">
+      <button class="link" id="resetDefaults">Reset to defaults</button>
+      <button class="pill" data-close>Done</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="seqSheet" role="dialog" aria-modal="true" aria-label="Full sequence">
+    <div class="grab"></div>
+    <h2 id="seqTitle">Full sequence</h2>
+    <p class="sub" id="seqSub">Tap any step to jump to it.</p>
+    <div id="seqList"></div>
+  </div>
+
+  <div class="confirm" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="grab"></div>
+    <h2 id="confirmTitle">End this session?</h2>
+    <p>You'll go back to the start screen.</p>
+    <div class="btns">
+      <button class="pill" id="keepGoing">Keep going</button>
+      <button class="pill danger" id="endNow">End session</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>/*! NoSleep.min.js v0.12.0 - git.io/vfn01 - Rich Tibbett - MIT license */
+!function(A,e){"object"==typeof exports&&"object"==typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):"object"==typeof exports?exports.NoSleep=e():A.NoSleep=e()}(this,(function(){return function(A){var e={};function B(g){if(e[g])return e[g].exports;var o=e[g]={i:g,l:!1,exports:{}};return A[g].call(o.exports,o,o.exports,B),o.l=!0,o.exports}return B.m=A,B.c=e,B.d=function(A,e,g){B.o(A,e)||Object.defineProperty(A,e,{enumerable:!0,get:g})},B.r=function(A){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(A,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(A,"__esModule",{value:!0})},B.t=function(A,e){if(1&e&&(A=B(A)),8&e)return A;if(4&e&&"object"==typeof A&&A&&A.__esModule)return A;var g=Object.create(null);if(B.r(g),Object.defineProperty(g,"default",{enumerable:!0,value:A}),2&e&&"string"!=typeof A)for(var o in A)B.d(g,o,function(e){return A[e]}.bind(null,o));return g},B.n=function(A){var e=A&&A.__esModule?function(){return A.default}:function(){return A};return B.d(e,"a",e),e},B.o=function(A,e){return Object.prototype.hasOwnProperty.call(A,e)},B.p="",B(B.s=0)}([function(A,e,B){"use strict";var g=function(){function A(A,e){for(var B=0;B<e.length;B++){var g=e[B];g.enumerable=g.enumerable||!1,g.configurable=!0,"value"in g&&(g.writable=!0),Object.defineProperty(A,g.key,g)}}return function(e,B,g){return B&&A(e.prototype,B),g&&A(e,g),e}}();var o=B(1),E=o.webm,n=o.mp4,C=function(){return"undefined"!=typeof navigator&&parseFloat((""+(/CPU.*OS ([0-9_]{3,4})[0-9_]{0,1}|(CPU like).*AppleWebKit.*Mobile/i.exec(navigator.userAgent)||[0,""])[1]).replace("undefined","3_2").replace("_",".").replace("_",""))<10&&!window.MSStream},Q=function(){return"wakeLock"in navigator},i=function(){function A(){var e=this;if(function(A,e){if(!(A instanceof e))throw new TypeError("Cannot call a class as a function")}(this,A),this.enabled=!1,Q()){this._wakeLock=null;var B=function(){null!==e._wakeLock&&"visible"===document.visibilityState&&e.enable()};document.addEventListener("visibilitychange",B),document.addEventListener("fullscreenchange",B)}else C()?this.noSleepTimer=null:(this.noSleepVideo=document.createElement("video"),this.noSleepVideo.setAttribute("title","No Sleep"),this.noSleepVideo.setAttribute("playsinline",""),this._addSourceToVideo(this.noSleepVideo,"webm",E),this._addSourceToVideo(this.noSleepVideo,"mp4",n),this.noSleepVideo.addEventListener("loadedmetadata",(function(){e.noSleepVideo.duration<=1?e.noSleepVideo.setAttribute("loop",""):e.noSleepVideo.addEventListener("timeupdate",(function(){e.noSleepVideo.currentTime>.5&&(e.noSleepVideo.currentTime=Math.random())}))})))}return g(A,[{key:"_addSourceToVideo",value:function(A,e,B){var g=document.createElement("source");g.src=B,g.type="video/"+e,A.appendChild(g)}},{key:"enable",value:function(){var A=this;return Q()?navigator.wakeLock.request("screen").then((function(e){A._wakeLock=e,A.enabled=!0,console.log("Wake Lock active."),A._wakeLock.addEventListener("release",(function(){console.log("Wake Lock released.")}))})).catch((function(e){throw A.enabled=!1,console.error(e.name+", "+e.message),e})):C()?(this.disable(),console.warn("\n        NoSleep enabled for older iOS devices. This can interrupt\n        active or long-running network requests from completing successfully.\n        See https://github.com/richtr/NoSleep.js/issues/15 for more details.\n      "),this.noSleepTimer=window.setInterval((function(){document.hidden||(window.location.href=window.location.href.split("#")[0],window.setTimeout(window.stop,0))}),15e3),this.enabled=!0,Promise.resolve()):this.noSleepVideo.play().then((function(e){return A.enabled=!0,e})).catch((function(e){throw A.enabled=!1,e}))}},{key:"disable",value:function(){Q()?(this._wakeLock&&this._wakeLock.release(),this._wakeLock=null):C()?this.noSleepTimer&&(console.warn("\n          NoSleep now disabled for older iOS devices.\n        "),window.clearInterval(this.noSleepTimer),this.noSleepTimer=null):this.noSleepVideo.pause(),this.enabled=!1}},{key:"isEnabled",get:function(){return this.enabled}}]),A}();A.exports=i},function(A,e,B){"use strict";A.exports={webm:"data:video/webm;base64,GkXfowEAAAAAAAAfQoaBAUL3gQFC8oEEQvOBCEKChHdlYm1Ch4EEQoWBAhhTgGcBAAAAAAAVkhFNm3RALE27i1OrhBVJqWZTrIHfTbuMU6uEFlSua1OsggEwTbuMU6uEHFO7a1OsghV17AEAAAAAAACkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmAQAAAAAAAEUq17GDD0JATYCNTGF2ZjU1LjMzLjEwMFdBjUxhdmY1NS4zMy4xMDBzpJBlrrXf3DCDVB8KcgbMpcr+RImIQJBgAAAAAAAWVK5rAQAAAAAAD++uAQAAAAAAADLXgQFzxYEBnIEAIrWcg3VuZIaFVl9WUDiDgQEj44OEAmJaAOABAAAAAAAABrCBsLqBkK4BAAAAAAAPq9eBAnPFgQKcgQAitZyDdW5khohBX1ZPUkJJU4OBAuEBAAAAAAAAEZ+BArWIQOdwAAAAAABiZIEgY6JPbwIeVgF2b3JiaXMAAAAAAoC7AAAAAAAAgLUBAAAAAAC4AQN2b3JiaXMtAAAAWGlwaC5PcmcgbGliVm9yYmlzIEkgMjAxMDExMDEgKFNjaGF1ZmVudWdnZXQpAQAAABUAAABlbmNvZGVyPUxhdmM1NS41Mi4xMDIBBXZvcmJpcyVCQ1YBAEAAACRzGCpGpXMWhBAaQlAZ4xxCzmvsGUJMEYIcMkxbyyVzkCGkoEKIWyiB0JBVAABAAACHQXgUhIpBCCGEJT1YkoMnPQghhIg5eBSEaUEIIYQQQgghhBBCCCGERTlokoMnQQgdhOMwOAyD5Tj4HIRFOVgQgydB6CCED0K4moOsOQghhCQ1SFCDBjnoHITCLCiKgsQwuBaEBDUojILkMMjUgwtCiJqDSTX4GoRnQXgWhGlBCCGEJEFIkIMGQcgYhEZBWJKDBjm4FITLQagahCo5CB+EIDRkFQCQAACgoiiKoigKEBqyCgDIAAAQQFEUx3EcyZEcybEcCwgNWQUAAAEACAAAoEiKpEiO5EiSJFmSJVmSJVmS5omqLMuyLMuyLMsyEBqyCgBIAABQUQxFcRQHCA1ZBQBkAAAIoDiKpViKpWiK54iOCISGrAIAgAAABAAAEDRDUzxHlETPVFXXtm3btm3btm3btm3btm1blmUZCA1ZBQBAAAAQ0mlmqQaIMAMZBkJDVgEACAAAgBGKMMSA0JBVAABAAACAGEoOogmtOd+c46BZDppKsTkdnEi1eZKbirk555xzzsnmnDHOOeecopxZDJoJrTnnnMSgWQqaCa0555wnsXnQmiqtOeeccc7pYJwRxjnnnCateZCajbU555wFrWmOmkuxOeecSLl5UptLtTnnnHPOOeecc84555zqxekcnBPOOeecqL25lpvQxTnnnE/G6d6cEM4555xzzjnnnHPOOeecIDRkFQAABABAEIaNYdwpCNLnaCBGEWIaMulB9+gwCRqDnELq0ehopJQ6CCWVcVJKJwgNWQUAAAIAQAghhRRSSCGFFFJIIYUUYoghhhhyyimnoIJKKqmooowyyyyzzDLLLLPMOuyssw47DDHEEEMrrcRSU2011lhr7jnnmoO0VlprrbVSSimllFIKQkNWAQAgAAAEQgYZZJBRSCGFFGKIKaeccgoqqIDQkFUAACAAgAAAAABP8hzRER3RER3RER3RER3R8RzPESVREiVREi3TMjXTU0VVdWXXlnVZt31b2IVd933d933d+HVhWJZlWZZlWZZlWZZlWZZlWZYgNGQVAAACAAAghBBCSCGFFFJIKcYYc8w56CSUEAgNWQUAAAIACAAAAHAUR3EcyZEcSbIkS9IkzdIsT/M0TxM9URRF0zRV0RVdUTdtUTZl0zVdUzZdVVZtV5ZtW7Z125dl2/d93/d93/d93/d93/d9XQdCQ1YBABIAADqSIymSIimS4ziOJElAaMgqAEAGAEAAAIriKI7jOJIkSZIlaZJneZaomZrpmZ4qqkBoyCoAABAAQAAAAAAAAIqmeIqpeIqoeI7oiJJomZaoqZoryqbsuq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq4LhIasAgAkAAB0JEdyJEdSJEVSJEdygNCQVQCADACAAAAcwzEkRXIsy9I0T/M0TxM90RM901NFV3SB0JBVAAAgAIAAAAAAAAAMybAUy9EcTRIl1VItVVMt1VJF1VNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVN0zRNEwgNWQkAkAEAkBBTLS3GmgmLJGLSaqugYwxS7KWxSCpntbfKMYUYtV4ah5RREHupJGOKQcwtpNApJq3WVEKFFKSYYyoVUg5SIDRkhQAQmgHgcBxAsixAsiwAAAAAAAAAkDQN0DwPsDQPAAAAAAAAACRNAyxPAzTPAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA0jRA8zxA8zwAAAAAAAAA0DwP8DwR8EQRAAAAAAAAACzPAzTRAzxRBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA0jRA8zxA8zwAAAAAAAAAsDwP8EQR0DwRAAAAAAAAACzPAzxRBDzRAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAEOAAABBgIRQasiIAiBMAcEgSJAmSBM0DSJYFTYOmwTQBkmVB06BpME0AAAAAAAAAAAAAJE2DpkHTIIoASdOgadA0iCIAAAAAAAAAAAAAkqZB06BpEEWApGnQNGgaRBEAAAAAAAAAAAAAzzQhihBFmCbAM02IIkQRpgkAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAGHAAAAgwoQwUGrIiAIgTAHA4imUBAIDjOJYFAACO41gWAABYliWKAABgWZooAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAYcAAACDChDBQashIAiAIAcCiKZQHHsSzgOJYFJMmyAJYF0DyApgFEEQAIAAAocAAACLBBU2JxgEJDVgIAUQAABsWxLE0TRZKkaZoniiRJ0zxPFGma53meacLzPM80IYqiaJoQRVE0TZimaaoqME1VFQAAUOAAABBgg6bE4gCFhqwEAEICAByKYlma5nmeJ4qmqZokSdM8TxRF0TRNU1VJkqZ5niiKommapqqyLE3zPFEURdNUVVWFpnmeKIqiaaqq6sLzPE8URdE0VdV14XmeJ4qiaJqq6roQRVE0TdNUTVV1XSCKpmmaqqqqrgtETxRNU1Vd13WB54miaaqqq7ouEE3TVFVVdV1ZBpimaaqq68oyQFVV1XVdV5YBqqqqruu6sgxQVdd1XVmWZQCu67qyLMsCAAAOHAAAAoygk4wqi7DRhAsPQKEhKwKAKAAAwBimFFPKMCYhpBAaxiSEFEImJaXSUqogpFJSKRWEVEoqJaOUUmopVRBSKamUCkIqJZVSAADYgQMA2IGFUGjISgAgDwCAMEYpxhhzTiKkFGPOOScRUoox55yTSjHmnHPOSSkZc8w556SUzjnnnHNSSuacc845KaVzzjnnnJRSSuecc05KKSWEzkEnpZTSOeecEwAAVOAAABBgo8jmBCNBhYasBABSAQAMjmNZmuZ5omialiRpmud5niiapiZJmuZ5nieKqsnzPE8URdE0VZXneZ4oiqJpqirXFUXTNE1VVV2yLIqmaZqq6rowTdNUVdd1XZimaaqq67oubFtVVdV1ZRm2raqq6rqyDFzXdWXZloEsu67s2rIAAPAEBwCgAhtWRzgpGgssNGQlAJABAEAYg5BCCCFlEEIKIYSUUggJAAAYcAAACDChDBQashIASAUAAIyx1lprrbXWQGettdZaa62AzFprrbXWWmuttdZaa6211lJrrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmstpZRSSimllFJKKaWUUkoppZRSSgUA+lU4APg/2LA6wknRWGChISsBgHAAAMAYpRhzDEIppVQIMeacdFRai7FCiDHnJKTUWmzFc85BKCGV1mIsnnMOQikpxVZjUSmEUlJKLbZYi0qho5JSSq3VWIwxqaTWWoutxmKMSSm01FqLMRYjbE2ptdhqq7EYY2sqLbQYY4zFCF9kbC2m2moNxggjWywt1VprMMYY3VuLpbaaizE++NpSLDHWXAAAd4MDAESCjTOsJJ0VjgYXGrISAAgJACAQUooxxhhzzjnnpFKMOeaccw5CCKFUijHGnHMOQgghlIwx5pxzEEIIIYRSSsaccxBCCCGEkFLqnHMQQgghhBBKKZ1zDkIIIYQQQimlgxBCCCGEEEoopaQUQgghhBBCCKmklEIIIYRSQighlZRSCCGEEEIpJaSUUgohhFJCCKGElFJKKYUQQgillJJSSimlEkoJJYQSUikppRRKCCGUUkpKKaVUSgmhhBJKKSWllFJKIYQQSikFAAAcOAAABBhBJxlVFmGjCRcegEJDVgIAZAAAkKKUUiktRYIipRikGEtGFXNQWoqocgxSzalSziDmJJaIMYSUk1Qy5hRCDELqHHVMKQYtlRhCxhik2HJLoXMOAAAAQQCAgJAAAAMEBTMAwOAA4XMQdAIERxsAgCBEZohEw0JweFAJEBFTAUBigkIuAFRYXKRdXECXAS7o4q4DIQQhCEEsDqCABByccMMTb3jCDU7QKSp1IAAAAAAADADwAACQXAAREdHMYWRobHB0eHyAhIiMkAgAAAAAABcAfAAAJCVAREQ0cxgZGhscHR4fICEiIyQBAIAAAgAAAAAggAAEBAQAAAAAAAIAAAAEBB9DtnUBAAAAAAAEPueBAKOFggAAgACjzoEAA4BwBwCdASqwAJAAAEcIhYWIhYSIAgIABhwJ7kPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99YAD+/6tQgKOFggADgAqjhYIAD4AOo4WCACSADqOZgQArADECAAEQEAAYABhYL/QACIBDmAYAAKOFggA6gA6jhYIAT4AOo5mBAFMAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAGSADqOFggB6gA6jmYEAewAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIAj4AOo5mBAKMAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAKSADqOFggC6gA6jmYEAywAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIAz4AOo4WCAOSADqOZgQDzADECAAEQEAAYABhYL/QACIBDmAYAAKOFggD6gA6jhYIBD4AOo5iBARsAEQIAARAQFGAAYWC/0AAiAQ5gGACjhYIBJIAOo4WCATqADqOZgQFDADECAAEQEAAYABhYL/QACIBDmAYAAKOFggFPgA6jhYIBZIAOo5mBAWsAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAXqADqOFggGPgA6jmYEBkwAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIBpIAOo4WCAbqADqOZgQG7ADECAAEQEAAYABhYL/QACIBDmAYAAKOFggHPgA6jmYEB4wAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIB5IAOo4WCAfqADqOZgQILADECAAEQEAAYABhYL/QACIBDmAYAAKOFggIPgA6jhYICJIAOo5mBAjMAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAjqADqOFggJPgA6jmYECWwAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYICZIAOo4WCAnqADqOZgQKDADECAAEQEAAYABhYL/QACIBDmAYAAKOFggKPgA6jhYICpIAOo5mBAqsAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCArqADqOFggLPgA6jmIEC0wARAgABEBAUYABhYL/QACIBDmAYAKOFggLkgA6jhYIC+oAOo5mBAvsAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAw+ADqOZgQMjADECAAEQEAAYABhYL/QACIBDmAYAAKOFggMkgA6jhYIDOoAOo5mBA0sAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCA0+ADqOFggNkgA6jmYEDcwAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIDeoAOo4WCA4+ADqOZgQObADECAAEQEAAYABhYL/QACIBDmAYAAKOFggOkgA6jhYIDuoAOo5mBA8MAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCA8+ADqOFggPkgA6jhYID+oAOo4WCBA+ADhxTu2sBAAAAAAAAEbuPs4EDt4r3gQHxghEr8IEK",mp4:"data:video/mp4;base64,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"}}])}));</script>
+
+  <script>
+    const BASE = "./Audio/Male";
+
+    const asanas = [
+      {
+        name: "01. Padahastasana",
+        steps: [
+          { label: "Start", url: `${BASE}/01 - padahastasanaa/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana Hold", url: `${BASE}/01 - padahastasanaa/02 - asana.mp3`, gapType: "asanaHold" },
+          { label: "Come Out", url: `${BASE}/01 - padahastasanaa/03 - come-out.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "02. Konasana",
+        steps: [
+          { label: "Start", url: `${BASE}/02 - konasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Prep", url: `${BASE}/02 - konasana/02a - prep.mp3`, gapType: "prepHold" },
+          { label: "Prep Come Out", url: `${BASE}/02 - konasana/02b - prep-come-out.mp3`, gapType: "rest" },
+          { label: "Asana (Right)", url: `${BASE}/02 - konasana/03a - asana-right.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Right)", url: `${BASE}/02 - konasana/03b - asana-right-come-out.mp3`, gapType: "rest" },
+          { label: "Asana (Left)", url: `${BASE}/02 - konasana/03c - asana-left.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Left)", url: `${BASE}/02 - konasana/03d - asana-left-come-out.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "03. Trikonasana",
+        steps: [
+          { label: "Start", url: `${BASE}/03 - trikoneasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana (Right)", url: `${BASE}/03 - trikoneasana/03a - asana-right.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Right)", url: `${BASE}/03 - trikoneasana/03b - asana-right-come-out.mp3`, gapType: "rest" },
+          { label: "Asana (Left)", url: `${BASE}/03 - trikoneasana/03c - asana-left.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Left)", url: `${BASE}/03 - trikoneasana/03d - asana-left-come-out.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "04. Vrikshasana",
+        steps: [
+          { label: "Start", url: `${BASE}/04 - vrikshasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana (Right)", url: `${BASE}/04 - vrikshasana/03a - asana-right.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Right)", url: `${BASE}/04 - vrikshasana/03b - asana-right-come-out.mp3`, gapType: "rest" },
+          { label: "Asana (Left)", url: `${BASE}/04 - vrikshasana/03c - asana-left.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Left) — Long Rest", url: `${BASE}/04 - vrikshasana/03d - asana-left-come-out-long-rest.mp3`, gapType: "longRest" }
+        ]
+      },
+      {
+        name: "05. Uttanpadasana",
+        steps: [
+          { label: "Start 1", url: `${BASE}/05 - uttaanpadasana/01a - start-1.mp3`, gapType: "startGap" },
+          { label: "Start 2", url: `${BASE}/05 - uttaanpadasana/01b - start-2.mp3`, gapType: "none" },
+          { label: "Left Leg Start", url: `${BASE}/05 - uttaanpadasana/02a-left-leg-start.mp3`, gapType: "none" },
+          { label: "Left Leg — 90°", url: `${BASE}/05 - uttaanpadasana/02b-left-leg-asana-90.mp3`, gapType: "asanaHold" },
+          { label: "Left Leg — 45°", url: `${BASE}/05 - uttaanpadasana/02c-left-leg-asana-45.mp3`, gapType: "asanaHold" },
+          { label: "Left Leg Come Out", url: `${BASE}/05 - uttaanpadasana/02d-left-leg-come-out.mp3`, gapType: "rest" },
+          { label: "Right Leg Start", url: `${BASE}/05 - uttaanpadasana/02e-right-leg-start.mp3`, gapType: "none" },
+          { label: "Right Leg — 90°", url: `${BASE}/05 - uttaanpadasana/02f-right-leg-asana-90.mp3`, gapType: "asanaHold" },
+          { label: "Right Leg — 45°", url: `${BASE}/05 - uttaanpadasana/02g-right-leg-asana-45.mp3`, gapType: "asanaHold" },
+          { label: "Right Leg Come Out", url: `${BASE}/05 - uttaanpadasana/02h-right-leg-come-out.mp3`, gapType: "rest" },
+          { label: "Start Again", url: `${BASE}/05 - uttaanpadasana/03a-start-again.mp3`, gapType: "none" },
+          { label: "Both Legs — 90°", url: `${BASE}/05 - uttaanpadasana/03b-asana-90.mp3`, gapType: "asanaHold" },
+          { label: "Both Legs — 45°", url: `${BASE}/05 - uttaanpadasana/03c-asana-45.mp3`, gapType: "asanaHold" },
+          { label: "Come Out — Long Rest", url: `${BASE}/05 - uttaanpadasana/03d-come-out-long-rest.mp3`, gapType: "longRest" }
+        ]
+      },
+      {
+        name: "06. Shalabhasana",
+        steps: [
+          { label: "Start", url: `${BASE}/06 - shalabasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Prep Intro", url: `${BASE}/06 - shalabasana/02a - prep.mp3`, gapType: "transition" },
+          { label: "Prep (Right)", url: `${BASE}/06 - shalabasana/02b - prep-right.mp3`, gapType: "prepHold" },
+          { label: "Prep Come Out (Right)", url: `${BASE}/06 - shalabasana/02c - prep-right-come-out.mp3`, gapType: "rest" },
+          { label: "Prep (Left)", url: `${BASE}/06 - shalabasana/02d - prep-left.mp3`, gapType: "prepHold" },
+          { label: "Prep Come Out (Left)", url: `${BASE}/06 - shalabasana/02e - prep-left-come-out.mp3`, gapType: "rest" },
+          { label: "Asana Hold", url: `${BASE}/06 - shalabasana/03 - asana.mp3`, gapType: "asanaHold" },
+          { label: "Come Out — Medium Rest", url: `${BASE}/06 - shalabasana/04 - come-out-medium-rest.mp3`, gapType: "mediumRest" }
+        ]
+      },
+      {
+        name: "07. Naukasana",
+        steps: [
+          { label: "Start", url: `${BASE}/07 - naukasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Prep (Upper Body)", url: `${BASE}/07 - naukasana/02a - prep-upper-body.mp3`, gapType: "prepHold" },
+          { label: "Prep Come Out (Upper Body)", url: `${BASE}/07 - naukasana/02b - prep-upper-body-come-out.mp3`, gapType: "rest" },
+          { label: "Prep (Lower Body)", url: `${BASE}/07 - naukasana/02c - prep-lower-body.mp3`, gapType: "prepHold" },
+          { label: "Prep Come Out (Lower Body)", url: `${BASE}/07 - naukasana/02d - prep-lower-body-come-out.mp3`, gapType: "rest" },
+          { label: "Asana Hold", url: `${BASE}/07 - naukasana/03 - asana.mp3`, gapType: "asanaHold" },
+          { label: "Come Out — Medium Rest", url: `${BASE}/07 - naukasana/04 - come-out-medium-rest.mp3`, gapType: "mediumRest" }
+        ]
+      },
+      {
+        name: "08. Bhujangasana",
+        steps: [
+          { label: "Start", url: `${BASE}/08 - bhujangasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana Hold", url: `${BASE}/08 - bhujangasana/02 - asana.mp3`, gapType: "asanaHold" },
+          { label: "Come Out — Medium Rest", url: `${BASE}/08 - bhujangasana/03 - come-out-medium-rest.mp3`, gapType: "mediumRest" }
+        ]
+      },
+      {
+        name: "09. Dhanurasana",
+        steps: [
+          { label: "Start", url: `${BASE}/09 - dhanurasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana Hold", url: `${BASE}/09 - dhanurasana/02 - asana.mp3`, gapType: "asanaHold" },
+          { label: "Come Out — Long Rest", url: `${BASE}/09 - dhanurasana/03 - come-out-long-rest.mp3`, gapType: "longRest" }
+        ]
+      },
+      {
+        name: "10. Paschimottanasana",
+        steps: [
+          { label: "Start", url: `${BASE}/10 - paschimotanasna/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana Hold", url: `${BASE}/10 - paschimotanasna/02 - asana.mp3`, gapType: "asanaHold" },
+          { label: "Come Out", url: `${BASE}/10 - paschimotanasna/03 - come-out.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "11. Janushirasana",
+        steps: [
+          { label: "Start", url: `${BASE}/11 - janurshirasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana (Right)", url: `${BASE}/11 - janurshirasana/02a - asana-right.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Right)", url: `${BASE}/11 - janurshirasana/02b - come-out-right.mp3`, gapType: "rest" },
+          { label: "Asana (Left)", url: `${BASE}/11 - janurshirasana/02c - asana-left.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Left)", url: `${BASE}/11 - janurshirasana/02d - come-out-left.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "12. Matsyendrasana",
+        steps: [
+          { label: "Start", url: `${BASE}/12 - matsyendrasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Asana (Right)", url: `${BASE}/12 - matsyendrasana/02a - asana-right.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Right)", url: `${BASE}/12 - matsyendrasana/02b - come-out-right.mp3`, gapType: "rest" },
+          { label: "Asana (Left)", url: `${BASE}/12 - matsyendrasana/02c - asana-left.mp3`, gapType: "asanaHold" },
+          { label: "Come Out (Left)", url: `${BASE}/12 - matsyendrasana/02d - come-out-left.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "13. Sarvangasana Series",
+        steps: [
+          { label: "Start", url: `${BASE}/13 - sarvangasana/01 - start.mp3`, gapType: "startGap" },
+          { label: "Series Asana 1", url: `${BASE}/13 - sarvangasana/02a - asana-1-series-hold.mp3`, gapType: "seriesHold" },
+          { label: "Series Asana 2", url: `${BASE}/13 - sarvangasana/02b - asana-2-series-hold.mp3`, gapType: "seriesHold" },
+          { label: "Series Asana 3", url: `${BASE}/13 - sarvangasana/02c - asana-3-series-hold.mp3`, gapType: "seriesHold" },
+          { label: "Series Asana 4", url: `${BASE}/13 - sarvangasana/02d - asana-4-series-hold.mp3`, gapType: "seriesHold" },
+          { label: "Series Come Out", url: `${BASE}/13 - sarvangasana/03 - come-out.mp3`, gapType: "rest" },
+          { label: "Correction Asana", url: `${BASE}/13 - sarvangasana/04a - correction-asana.mp3`, gapType: "asanaHold" },
+          { label: "Correction Come Out", url: `${BASE}/13 - sarvangasana/04b - correction-asana-come-out.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "14. Spinal Twists",
+        steps: [
+          { label: "Twist 1 — Start", url: `${BASE}/14 - spinaltwists/01 - start-v1.mp3`, gapType: "startGap" },
+          { label: "Twist 1 — Right", url: `${BASE}/14 - spinaltwists/02a - asana-right-spinal-twist-v1.mp3`, gapType: "spinalHold" },
+          { label: "Twist 1 — Come Up (Right)", url: `${BASE}/14 - spinaltwists/02b - come-up-right-spinal-twist-v1.mp3`, gapType: "spinalSwitch" },
+          { label: "Twist 1 — Left", url: `${BASE}/14 - spinaltwists/02c - asana-left-spinal-twist-v1.mp3`, gapType: "spinalHold" },
+          { label: "Twist 1 — Come Up (Left)", url: `${BASE}/14 - spinaltwists/02d - come-up-left-spinal-twist-v1.mp3`, gapType: "rest" },
+          { label: "Twist 2 — Start", url: `${BASE}/14 - spinaltwists/03 - start-v2.mp3`, gapType: "startGap" },
+          { label: "Twist 2 — Right", url: `${BASE}/14 - spinaltwists/04a - asana-right-spinal-twist-v2.mp3`, gapType: "spinalHold" },
+          { label: "Twist 2 — Come Up (Right)", url: `${BASE}/14 - spinaltwists/04b - come-up-right-spinal-twist-v2.mp3`, gapType: "spinalSwitch" },
+          { label: "Twist 2 — Left", url: `${BASE}/14 - spinaltwists/04c - asana-left-spinal-twist-v2.mp3`, gapType: "spinalHold" },
+          { label: "Twist 2 — Come Up (Left)", url: `${BASE}/14 - spinaltwists/04d - come-up-left-spinal-twist-v2.mp3`, gapType: "rest" },
+          { label: "Twist 3 — Start", url: `${BASE}/14 - spinaltwists/05 - start-v3.mp3`, gapType: "startGap" },
+          { label: "Twist 3 — Right", url: `${BASE}/14 - spinaltwists/06a - asana-right-spinal-twist-v3.mp3`, gapType: "spinalHold" },
+          { label: "Twist 3 — Come Up (Right)", url: `${BASE}/14 - spinaltwists/06b - come-up-right-spinal-twist-v3.mp3`, gapType: "spinalSwitch" },
+          { label: "Twist 3 — Left", url: `${BASE}/14 - spinaltwists/06c - asana-left-spinal-twist-v3.mp3`, gapType: "spinalHold" },
+          { label: "Twist 3 — Come Up (Left)", url: `${BASE}/14 - spinaltwists/06d - come-up-left-spinal-twist-v3.mp3`, gapType: "rest" }
+        ]
+      },
+      {
+        name: "15. Mandukasana",
+        steps: [
+          { label: "Start", url: `${BASE}/15 - mandukasna/01 - start.mp3`, gapType: "startGap" },
+          { label: "Mandukasana Hold", url: `${BASE}/15 - mandukasna/02 - asana-medium-hold.mp3`, gapType: "mandukHold" },
+          { label: "Come Out", url: `${BASE}/15 - mandukasna/03 - come-out.mp3`, gapType: "rest" },
+          { label: "Sushanti Meditation", url: `${BASE}/15 - mandukasna/04 - full-rest-sushanti-meditation.mp3`, gapType: "sushanti" }
+        ]
+      },
+      {
+        name: "16. Preparatory Asanas",
+        steps: [
+          { label: "Preparation 1", url: `${BASE}/16 - prepratoryasans/01a - start-prepv2.mp3`, gapType: "prepFixed" },
+          { label: "Preparation 2", url: `${BASE}/16 - prepratoryasans/01b - start-prepv2.mp3`, gapType: "prepFixed" },
+          { label: "Preparation 3", url: `${BASE}/16 - prepratoryasans/01c - start-prepv3.mp3`, gapType: "prepFixed" }
+        ]
+      },
+      {
+        name: "17. Bandhas",
+        steps: [
+          { label: "Start", url: `${BASE}/17 - bandhas/01 - start.mp3`, gapType: "startGap" }
+        ]
+      }
+    ];
+
+    const SILENT_WAV = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+    const LEAD_IN_MS = 400; // silence before each clip; raise to 600-800 if the first word is still clipped
+    const SETTINGS_KEY = "guidedYogaSettings.v1";
+    const DEFAULTS = { startGap: 5, asanaHold: 30, seriesHold: 30, spinalHold: 30, mandukHold: 30, sushanti: 600, rest: 10, mediumRest: 20, longRest: 45 };
+    const META = { sushanti: { step: 60, max: 3600, unit: "min" } };   // everything else: 5s steps, max 600s
+    const metaOf = k => ({ step: 5, max: 600, unit: "s", ...(META[k] || {}) });
+    const fmtSetting = k => metaOf(k).unit === "min" ? `${Math.round(settings[k] / 60)} min` : `${settings[k]}s`;
+    const SPINAL_SWITCH_SEC = 10;    // fixed wait between right and left spinal twist
+    const PREP_FIXED_SEC = 120;      // fixed hold for each preparatory asana
+    const GROUPS = [
+      { title: "Pose holds", fields: [
+        ["mediumRest", "Matsyendrasana"],
+        ["longRest", "Shavasana"],
+        ["seriesHold", "Sarvangasana series hold"],
+        ["spinalHold", "Spinal twist hold"],
+        ["mandukHold", "Mandukasana hold"],
+        ["sushanti", "Sushanti meditation"]
+      ]},
+      { title: "Gaps between steps", fields: [
+        ["rest", "Wait between asanas"],
+        ["startGap", "Starting position → asana gap"]
+      ]}
+    ];
+    const HOLD_TYPES = ["asanaHold", "globalGap", "prepHold", "seriesHold", "spinalHold", "mandukHold", "prepFixed"];
+    const REST_TYPES = ["rest", "mediumRest", "longRest", "spinalSwitch", "sushanti"];
+    const CHIPS = { startGap: "Get ready", globalGap: "Get ready", spinalSwitch: "Switch sides", sushanti: "Meditate" };
+    const RING_C = 2 * Math.PI * 140;
+
+    const $ = s => document.querySelector(s);
+    const player = $("#player");
+    const homeEl = $("#home"), sessionEl = $("#session");
+    const ringProg = $("#ringProg");
+
+    /* ---------- settings ---------- */
+    let settings = { ...DEFAULTS };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+      for (const k in DEFAULTS) {
+        const v = parseInt(saved[k], 10);
+        if (!isNaN(v)) settings[k] = Math.min(metaOf(k).max, Math.max(0, v));
+      }
+    } catch (e) {}
+    function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+
+    function getGaps() {
+      return {
+        transition: 2,
+        none: 0,
+        globalGap: settings.asanaHold,   // follows the front-page "Hold each pose for"
+        startGap: settings.startGap,
+        asanaHold: settings.asanaHold,
+        prepHold: Math.round(settings.asanaHold / 2),
+        seriesHold: settings.seriesHold,
+        mandukHold: settings.mandukHold,
+        spinalHold: settings.spinalHold,
+        spinalSwitch: SPINAL_SWITCH_SEC,
+        sushanti: settings.sushanti,
+        prepFixed: PREP_FIXED_SEC,
+        rest: settings.rest,
+        mediumRest: settings.mediumRest,
+        longRest: settings.longRest
+      };
+    }
+
+    function refreshSettingsUI() {
+      $("#holdNum").textContent = settings.asanaHold;
+      $("#holdRing").style.strokeDashoffset = RING_C * (1 - Math.min(1, settings.asanaHold / 120));
+      $("#prepNote").textContent = `Prep poses use half: ${Math.round(settings.asanaHold / 2)} sec`;
+      document.querySelectorAll("#settingsRows .stepper").forEach(el => {
+        el.querySelector("output").textContent = fmtSetting(el.dataset.key);
+      });
+    }
+
+    function changeSetting(key, delta) {
+      settings[key] = Math.min(metaOf(key).max, Math.max(0, settings[key] + delta));
+      saveSettings();
+      refreshSettingsUI();
+    }
+
+    $("#holdMinus").addEventListener("click", () => changeSetting("asanaHold", -5));
+    $("#holdPlus").addEventListener("click", () => changeSetting("asanaHold", 5));
+
+    $("#settingsRows").innerHTML = GROUPS.map(g => `
+      <section class="group">
+        <h3 class="group-title">${g.title}</h3>
+        ${g.fields.map(([key, label]) => `
+        <div class="row">
+          <label>${label}</label>
+          <div class="stepper" data-key="${key}">
+            <button class="step-btn" data-dir="-1" aria-label="Decrease ${label}">−</button>
+            <output>${fmtSetting(key)}</output>
+            <button class="step-btn" data-dir="1" aria-label="Increase ${label}">+</button>
+          </div>
+        </div>`).join("")}
+      </section>`).join("");
+    $("#settingsRows").addEventListener("click", e => {
+      const btn = e.target.closest(".step-btn");
+      if (!btn) return;
+      const k = btn.parentElement.dataset.key;
+      changeSetting(k, metaOf(k).step * parseInt(btn.dataset.dir, 10));
+    });
+    $("#resetDefaults").addEventListener("click", () => {
+      settings = { ...DEFAULTS }; saveSettings(); refreshSettingsUI();
+    });
+
+    /* ---------- colour moods ---------- */
+    const THEME_KEY = "guidedYogaTheme.v1";
+    const THEMES = [
+      { id: "lagoon", name: "Lagoon", mood: "Rising bubbles",    c: ["#AEBBFF", "#8FE3CB", "#F4A9BC"], meta: "#0B252D", fx: 8 },
+      { id: "dusk",   name: "Dusk",   mood: "Twinkling stars",   c: ["#9FB4FF", "#C9A8FF", "#FFB48F"], meta: "#1B1432", fx: 16 },
+      { id: "ember",  name: "Ember",  mood: "Drifting sparks",   c: ["#FFD48A", "#FFA878", "#F7A0B5"], meta: "#2B150C", fx: 14 },
+      { id: "forest", name: "Forest", mood: "Fireflies",         c: ["#CBE38E", "#80DBA2", "#EDBB8C"], meta: "#0D2216", fx: 10 },
+      { id: "sakura", name: "Sakura", mood: "Falling petals",    c: ["#C9B6FF", "#FFB7D1", "#FFE0A8"], meta: "#301624", fx: 10 },
+      { id: "aurora", name: "Aurora", mood: "Shimmering lights", c: ["#8AB6FF", "#6FF2C4", "#C79BFF"], meta: "#0A1630", fx: 4 }
+    ];
+    function buildFx(t) {
+      const items = Array.from({ length: t.fx }, (_, i) => {
+        const r = () => Math.random();
+        const x = t.id === "aurora" ? (i / t.fx) * 100 : r() * 100;
+        return `<i style="--x:${x.toFixed(1)};--y:${(r() * 100).toFixed(1)};--d:${r().toFixed(2)};--p:${(.7 + r() * .7).toFixed(2)};--s:${(.6 + r() * .9).toFixed(2)};--k:${(r() * 2 - 1).toFixed(2)}"></i>`;
+      }).join("");
+      document.querySelectorAll(".fx").forEach(el => { el.innerHTML = items; });
+    }
+    function applyTheme(id, save) {
+      const t = THEMES.find(x => x.id === id) || THEMES[0];
+      document.documentElement.dataset.theme = t.id;
+      buildFx(t);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", t.meta);
+      document.querySelectorAll("#themes .theme-btn").forEach(b => b.setAttribute("aria-checked", String(b.dataset.id === t.id)));
+      if (save) { try { localStorage.setItem(THEME_KEY, t.id); } catch (e) {} }
+    }
+    $("#themes").innerHTML = THEMES.map(t => `
+      <button class="theme-btn" role="radio" data-id="${t.id}" aria-checked="false">
+        <span class="sw" style="background: linear-gradient(135deg, ${t.c[0]}, ${t.c[1]} 55%, ${t.c[2]})"></span>
+        <span><b>${t.name}</b><small>${t.mood}</small></span>
+      </button>`).join("");
+    $("#themes").addEventListener("click", e => {
+      const b = e.target.closest(".theme-btn"); if (b) applyTheme(b.dataset.id, true);
+    });
+    let savedTheme = "lagoon"; try { savedTheme = localStorage.getItem(THEME_KEY) || "lagoon"; } catch (e) {}
+    applyTheme(savedTheme, false);
+
+    /* ---------- effects level ---------- */
+    const FX_KEY = "guidedYogaFx.v1";
+    const FX_LEVELS = [
+      { id: "full",  name: "Full",  hint: "All motion" },
+      { id: "light", name: "Light", hint: "Cooler" },
+      { id: "off",   name: "Off",   hint: "Coolest" }
+    ];
+    function applyFx(id, save) {
+      if (!FX_LEVELS.some(x => x.id === id)) id = "light";
+      document.documentElement.dataset.fx = id;
+      document.querySelectorAll("#fxopts .theme-btn").forEach(b => b.setAttribute("aria-checked", String(b.dataset.id === id)));
+      if (save) { try { localStorage.setItem(FX_KEY, id); } catch (e) {} }
+    }
+    $("#fxopts").innerHTML = FX_LEVELS.map(x => `
+      <button class="theme-btn" role="radio" data-id="${x.id}" aria-checked="false"><b>${x.name}</b><small>${x.hint}</small></button>`).join("");
+    $("#fxopts").addEventListener("click", e => { const b = e.target.closest(".theme-btn"); if (b) applyFx(b.dataset.id, true); });
+    let savedFx = "light"; try { savedFx = localStorage.getItem(FX_KEY) || "light"; } catch (e) {}
+    applyFx(savedFx, false);
+
+    /* ---------- queue ---------- */
+    let queue = [];
+    const cleanName = n => n.replace(/^\d+\.\s*/, "");
+    asanas.forEach((a, ai) => a.steps.forEach(s => queue.push({ ...s, asana: cleanName(a.name), ai })));
+
+    const segsEl = $("#segs");
+    segsEl.innerHTML = asanas.map(() => "<i></i>").join("");
+    const segEls = [...segsEl.children];
+
+    /* ---------- state ---------- */
+    let currentIndex = -1;
+    let phase = "idle";            // idle | audio | gap | done
+    let mode = "listen";           // listen | hold | rest | done
+    let isPaused = false;
+    let stepToken = 0;
+    let tickTimer = null;
+    let gapTotalMs = 0, gapEnd = 0, gapRemainingMs = 0;
+
+    /* ---------- keep screen awake ---------- */
+    let wakeOn = false;
+    function keepAwake(on) {
+      wakeOn = on;
+      try {
+        if (typeof NoSleep === "undefined") return;
+        window._noSleep = window._noSleep || new NoSleep();
+        if (on) Promise.resolve(window._noSleep.enable()).catch(() => {});
+        else window._noSleep.disable();
+      } catch (e) { console.warn("Wake lock unavailable", e); }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && wakeOn) keepAwake(true);
+    });
+
+    /* ---------- lock-screen / notification player ---------- */
+    // Android app: native media notification via the Capacitor plugin. Browser: standard Media Session API.
+    const IS_NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+    let nativeMS = null, nativeNotif = null;
+    if (IS_NATIVE) {
+      try { nativeMS = Capacitor.registerPlugin("MediaSession"); } catch (e) {}
+      try { nativeNotif = Capacitor.registerPlugin("LocalNotifications"); } catch (e) {}
+    }
+    const artCache = {};
+    function makeArtwork() {
+      const id = document.documentElement.dataset.theme || "lagoon";
+      if (artCache[id]) return artCache[id];
+      try {
+        const c = document.createElement("canvas"); c.width = c.height = 256;
+        const g = c.getContext("2d"), cs = getComputedStyle(document.documentElement);
+        const col = n => cs.getPropertyValue(n).trim();
+        const bg = g.createRadialGradient(128, 96, 10, 128, 128, 200);
+        bg.addColorStop(0, col("--lagoon")); bg.addColorStop(1, col("--deep"));
+        g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
+        g.translate(128, 128);
+        [[12, 74, col("--hold"), 0], [8, 48, col("--listen"), Math.PI / 8]].forEach(([n, len, color, off]) => {
+          for (let i = 0; i < n; i++) {
+            g.save(); g.rotate(off + i * 2 * Math.PI / n);
+            g.beginPath(); g.ellipse(0, -len * .62, len * .2, len * .5, 0, 0, Math.PI * 2);
+            g.fillStyle = color; g.globalAlpha = .2; g.fill();
+            g.strokeStyle = color; g.globalAlpha = .9; g.lineWidth = 2; g.stroke();
+            g.restore();
+          }
+        });
+        g.beginPath(); g.arc(0, 0, 9, 0, Math.PI * 2); g.fillStyle = col("--rest"); g.fill();
+        return (artCache[id] = c.toDataURL("image/png"));
+      } catch (e) { return null; }
+    }
+    function msHandler(action, fn) {
+      try {
+        if (nativeMS) nativeMS.setActionHandler({ action }, fn);
+        else if ("mediaSession" in navigator) navigator.mediaSession.setActionHandler(action, fn);
+      } catch (e) {}
+    }
+    let lastMsState = "";
+    function syncMediaState() {
+      const st = (phase === "idle" || phase === "done") ? "none" : (isPaused ? "paused" : "playing");
+      if (st === lastMsState) return;
+      lastMsState = st;
+      try {
+        if (nativeMS) nativeMS.setPlaybackState({ playbackState: st });
+        else if ("mediaSession" in navigator) navigator.mediaSession.playbackState = st;
+      } catch (e) {}
+    }
+    function setupMediaSession() {
+      lastMsState = "";
+      msHandler("play", () => { if (isPaused) togglePause(); });
+      msHandler("pause", () => { if (!isPaused) togglePause(); });
+      msHandler("nexttrack", () => skipStep());
+      msHandler("previoustrack", () => prevStep());
+      if (nativeNotif) { try { nativeNotif.requestPermissions().catch(() => {}); } catch (e) {} }   // Android 13+: lets the notification show
+    }
+    function updateMediaSession(step) {
+      const art = makeArtwork();
+      const meta = { title: step.label, artist: step.asana, album: `Guided Yogasana · Pose ${step.ai + 1} of ${asanas.length}` };
+      try {
+        if (nativeMS) nativeMS.setMetadata({ ...meta, artwork: art ? [{ src: art, sizes: "256x256", type: "image/png" }] : [] });
+        else if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined")
+          navigator.mediaSession.metadata = new MediaMetadata({ ...meta, artwork: art ? [{ src: art, sizes: "256x256", type: "image/png" }] : [] });
+      } catch (e) {}
+      syncMediaState();
+    }
+
+    /* ---------- UI helpers ---------- */
+    function setRing(p, animate = true) {
+      p = Math.min(1, Math.max(0, p));
+      if (!animate) ringProg.style.transition = "stroke .6s ease";
+      ringProg.style.strokeDashoffset = RING_C * (1 - p);
+      if (!animate) { void ringProg.getBoundingClientRect(); ringProg.style.transition = ""; }
+    }
+    function setMode(m) { mode = m; sessionEl.dataset.mode = m; }
+    function setPausedUI() { sessionEl.dataset.paused = String(isPaused); syncMediaState(); }
+    function showToast(msg) {
+      const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove("show"), 4200);
+    }
+    function swap(el, text) {
+      if (el.textContent === text) return;
+      el.textContent = text; el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+    }
+
+    function render() {
+      const step = queue[currentIndex];
+      if (phase === "done") {
+        swap($("#asanaName"), "Session complete");
+        swap($("#stepLabel"), "Well done");
+        $("#counter").textContent = `All ${asanas.length} poses`;
+        segEls.forEach(el => el.style.setProperty("--f", 1));
+        $("#nextUp").textContent = "";
+        return;
+      }
+      if (!step) return;
+      swap($("#asanaName"), step.asana);
+      swap($("#stepLabel"), step.label);
+      $("#counter").textContent = `Pose ${step.ai + 1} of ${asanas.length}`;
+
+      segEls.forEach((el, ai) => {
+        const idxs = queue.map((q, i) => q.ai === ai ? i : -1).filter(i => i >= 0);
+        const done = idxs.filter(i => i < currentIndex).length;
+        el.style.setProperty("--f", done / idxs.length);
+      });
+
+      const next = queue[currentIndex + 1];
+      $("#nextUp").textContent = !next ? "Last step"
+        : next.ai !== step.ai ? `Next pose: ${next.asana}`
+        : `Next: ${next.label}`;
+
+      document.querySelectorAll(".seq-item").forEach(el => {
+        const i = parseInt(el.dataset.i, 10);
+        el.classList.toggle("active", i === currentIndex);
+        el.classList.toggle("done", i < currentIndex);
+      });
+    }
+
+    /* ---------- playback ---------- */
+    function unlockAudio() {
+      // Play a silent clip inside the tap so mobile browsers allow later automatic playback.
+      player.onended = null; player.onerror = null;
+      player.src = SILENT_WAV;
+      player.play().catch(() => {});
+    }
+
+    function clearTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+
+    let preloaded = null;   // keeps the next clip warm in the cache
+    function preloadNext(i) {
+      const n = queue[i + 1];
+      if (!n) return;
+      try { preloaded = new Audio(); preloaded.preload = "auto"; preloaded.src = encodeURI(n.url); } catch (e) {}
+    }
+
+    function playStep(i, chained = false) {
+      clearTick();
+      if (i >= queue.length) { finishSession(); return; }
+      if (i < 0) i = 0;
+      currentIndex = i;
+      isPaused = false; setPausedUI();
+      phase = "audio";
+      setMode("listen");
+      setRing(0, false);
+      render();
+
+      const step = queue[i];
+      const token = ++stepToken;
+      updateMediaSession(step);
+      preloadNext(i);
+
+      player.onended = () => { if (token === stepToken) startGap(); };
+      player.onerror = () => {
+        if (token !== stepToken) return;
+        console.error("Could not load audio:", step.url);
+        showToast(`Couldn't load audio for “${step.label}”. Check the file name and folder.`);
+        setTimeout(() => { if (token === stepToken) startGap(); }, 1500);
+      };
+      player.ontimeupdate = () => {
+        if (token === stepToken && phase === "audio" && player.duration) setRing(player.currentTime / player.duration);
+      };
+
+      player.src = encodeURI(step.url);
+      player.load();
+
+      let started = false;
+      const begin = () => {
+        if (started || token !== stepToken) return;
+        started = true;
+        setTimeout(() => {
+          if (token !== stepToken || isPaused) return;
+          player.play().catch(err => {
+            console.error("Playback blocked or failed:", err);
+            showToast("Playback was blocked. Tap the play button to continue.");
+            isPaused = true; setPausedUI();
+          });
+        }, chained ? 0 : LEAD_IN_MS);
+      };
+      player.addEventListener("canplaythrough", begin, { once: true });
+      setTimeout(begin, 3000);
+    }
+
+    function startGap() {
+      if (phase !== "audio") return;
+      const step = queue[currentIndex];
+      const sec = getGaps()[step.gapType] ?? 0;
+      if (sec <= 0) { playStep(currentIndex + 1, true); return; }
+      phase = "gap";
+      gapTotalMs = sec * 1000;
+      gapEnd = Date.now() + gapTotalMs;
+
+      if (step.gapType === "startGap") { setMode("hold"); $("#chip").textContent = CHIPS.startGap; setRing(0, false); }
+      else if (HOLD_TYPES.includes(step.gapType)) { setMode("hold"); $("#chip").textContent = CHIPS[step.gapType] || "Hold"; setRing(0, false); }
+      else if (REST_TYPES.includes(step.gapType)) { setMode("rest"); $("#chip").textContent = CHIPS[step.gapType] || "Rest"; setRing(0, false); }
+      else { setMode("listen"); }   // short pause between instructions
+      runTick();
+    }
+
+    let lastSecs = -1;
+    function runTick() { clearTick(); lastSecs = -1; tickTimer = setInterval(tickGap, 250); tickGap(); }
+    function tickGap() {
+      const rem = Math.max(0, gapEnd - Date.now());
+      if (mode !== "listen") {
+        const secs = Math.ceil(rem / 1000);
+        if (secs !== lastSecs) {
+          lastSecs = secs;
+          const txt = secs >= 60 ? `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` : String(secs);
+          const cEl = $("#count");
+          cEl.textContent = txt; cEl.classList.toggle("long", txt.length > 3);
+          // glide the ring to where it will be when this second ends
+          const msLeftInSecond = Math.max(0, rem - (secs - 1) * 1000);
+          ringProg.style.transition = `stroke-dashoffset ${msLeftInSecond}ms linear, stroke .6s ease`;
+          setRing(1 - ((secs - 1) * 1000) / gapTotalMs);
+        }
+      }
+      if (rem <= 0) { clearTick(); playStep(currentIndex + 1); }
+    }
+
+    function togglePause() {
+      if (phase === "idle" || phase === "done") return;
+      if (!isPaused) {
+        isPaused = true;
+        if (phase === "audio") player.pause();
+        else { gapRemainingMs = Math.max(0, gapEnd - Date.now()); clearTick(); ringProg.style.transition = "none"; setRing(1 - gapRemainingMs / gapTotalMs); }
+      } else {
+        isPaused = false;
+        if (phase === "audio") player.play().catch(err => console.error(err));
+        else { gapEnd = Date.now() + gapRemainingMs; runTick(); }
+      }
+      setPausedUI();
+    }
+    function skipStep() { if (phase === "idle" || phase === "done") return; playStep(currentIndex + 1); }
+    function prevStep() { if (phase === "idle" || phase === "done") return; playStep(currentIndex - 1); }
+
+    function finishSession() {
+      stepToken++; clearTick();
+      player.pause();
+      phase = "done"; isPaused = false; setPausedUI();
+      setMode("done"); setRing(1);
+      currentIndex = queue.length;
+      render();
+      keepAwake(false);
+    }
+
+    function startSession(from = 0) {
+      unlockAudio();
+      keepAwake(true);
+      setupMediaSession();
+      sessionEl.classList.add("active");
+      homeEl.classList.remove("active");
+      playStep(from);
+    }
+
+    function endSession() {
+      stepToken++; clearTick();
+      player.onended = null; player.onerror = null; player.ontimeupdate = null;
+      player.pause();
+      phase = "idle"; currentIndex = -1; isPaused = false; setPausedUI();
+      setMode("listen"); setRing(0, false);
+      keepAwake(false);
+      homeEl.classList.add("active");
+      sessionEl.classList.remove("active");
+    }
+
+    /* ---------- sheets ---------- */
+    const backdrop = $("#backdrop");
+    const sheets = { settings: $("#settingsSheet"), seq: $("#seqSheet") };
+    function openSheet(s) { closeAll(); s.classList.add("open"); backdrop.classList.add("open"); }
+    function closeAll() {
+      Object.values(sheets).forEach(s => s.classList.remove("open"));
+      $("#confirm").classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+    backdrop.addEventListener("click", closeAll);
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeAll));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+    function fmtDur(sec) {
+      if (sec < 60) return `${sec}s`;
+      return sec % 60 ? `${Math.floor(sec / 60)}m ${sec % 60}s` : `${sec / 60} min`;
+    }
+
+    function buildSequence() {
+      const g = getGaps();
+      let html = "", last = -1;
+      queue.forEach((q, i) => {
+        if (q.ai !== last) { if (last !== -1) html += "</div>"; html += `<div class="seq-group"><h3>${q.asana}</h3>`; last = q.ai; }
+        html += `<button class="seq-item" data-i="${i}"><span>${q.label}</span><small>${(g[q.gapType] ?? 0) > 0 ? fmtDur(g[q.gapType]) + " after" : "no gap"}</small></button>`;
+      });
+      $("#seqList").innerHTML = html + "</div>";
+    }
+    $("#seqList").addEventListener("click", e => {
+      const btn = e.target.closest(".seq-item");
+      if (!btn) return;
+      const i = parseInt(btn.dataset.i, 10);
+      closeAll();
+      if (sessionEl.classList.contains("active")) { unlockAudio(); playStep(i); }
+      else startSession(i);
+    });
+    function openSequence(fromHome) {
+      buildSequence();
+      $("#seqTitle").textContent = fromHome ? "Choose where to start" : "Full sequence";
+      $("#seqSub").textContent = fromHome ? "Pick the step you want to begin with." : "Tap any step to jump to it.";
+      render();
+      openSheet(sheets.seq);
+      const active = $("#seqList .seq-item.active");
+      if (active) setTimeout(() => active.scrollIntoView({ block: "center" }), 250);
+    }
+
+    /* ---------- wiring ---------- */
+    $("#startBtn").addEventListener("click", () => startSession(0));
+    $("#moreBtn").addEventListener("click", () => openSheet(sheets.settings));
+    $("#chooseBtn").addEventListener("click", () => openSequence(true));
+    $("#listBtn").addEventListener("click", () => openSequence(false));
+    $("#pauseBtn").addEventListener("click", togglePause);
+    $("#skipBtn").addEventListener("click", skipStep);
+    $("#prevBtn").addEventListener("click", prevStep);
+    $("#closeBtn").addEventListener("click", () => { $("#confirm").classList.add("open"); backdrop.classList.add("open"); });
+    $("#keepGoing").addEventListener("click", closeAll);
+    $("#endNow").addEventListener("click", () => { closeAll(); endSession(); });
+    $("#homeBtn").addEventListener("click", endSession);
+
+    ringProg.style.strokeDasharray = RING_C;
+    ringProg.style.strokeDashoffset = RING_C;
+    $("#metaLine").textContent = `${asanas.length} guided practices`;
+    refreshSettingsUI();
+  </script>
+</body>
+</html>
