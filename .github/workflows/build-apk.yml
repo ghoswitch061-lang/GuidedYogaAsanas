@@ -12,6 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check files
+        run: |
+          if [ ! -f index.html ]; then echo "::error::index.html is missing from the repo root"; exit 1; fi
+          if [ ! -f Audio.zip ] && [ ! -d Audio ]; then echo "::warning::No Audio.zip or Audio folder found - the app will have no sound"; fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -25,15 +30,18 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
-          cp -r Audio www/
-          find www -iname "*.mp3" | wc -l
+          if [ -f Audio.zip ]; then unzip -oq Audio.zip -d www; fi
+          if [ -d Audio ]; then cp -r Audio www/; fi
+          echo "Audio files bundled:"; find www -iname "*.mp3" | wc -l
 
       - name: Create Android project
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @jofr/capacitor-media-session@4 @capacitor/local-notifications@6
           npx cap init "Guided Yogasana" com.guidedyogasana.app --web-dir www
           npx cap add android
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|&\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />|' android/app/src/main/AndroidManifest.xml
+          grep uses-permission android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Build APK
@@ -50,10 +58,10 @@ jobs:
           name: GuidedYogasana-apk
           path: GuidedYogasana.apk
 
-      - name: Publish as release
+      - name: Publish as release (direct download)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "apk-${{ github.run_number }}" GuidedYogasana.apk \
             --title "Guided Yogasana APK #${{ github.run_number }}" \
-            --notes "Download GuidedYogasana.apk and install it on your Android phone."
+            --notes "Download GuidedYogasana.apk below and install it on your Android phone."
